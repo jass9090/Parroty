@@ -1,0 +1,366 @@
+{
+  "entities": {
+    "LearnerProfile": {
+      "title": "LearnerProfile",
+      "description": "Authenticated learner's gamification state, preferences, skill confidence scores, and completion records.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Learner display name (1-60 characters)."
+        },
+        "level": {
+          "type": "string",
+          "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"],
+          "description": "Selected English proficiency level."
+        },
+        "supportLanguage": {
+          "type": "string",
+          "enum": ["ENGLISH", "HINGLISH", "HINDI", "PINGLISH", "PUNJABI", "URDU", "URDULISH", "BENGALI", "GUJARATI", "MARATHI", "TAMIL", "SPANISH", "FRENCH", "ARABIC"],
+          "description": "Preferred native or Romanized hybrid language used to explain English."
+        },
+        "onboardingDone": {
+          "type": "boolean",
+          "description": "Whether initial welcome and level selection completed."
+        },
+        "dailyGoalMinutes": {
+          "type": "integer",
+          "description": "Daily practice goal in minutes (5-120)."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total earned experience points."
+        },
+        "gems": {
+          "type": "integer",
+          "description": "Total earned reward gems."
+        },
+        "hearts": {
+          "type": "integer",
+          "description": "Remaining lesson hearts (0-5)."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Consecutive active learning days."
+        },
+        "lastPracticeDate": {
+          "type": "string",
+          "description": "Last practice calendar date in YYYY-MM-DD format or empty."
+        },
+        "todayXp": {
+          "type": "integer",
+          "description": "XP earned on lastPracticeDate."
+        },
+        "weeklyXp": {
+          "type": "integer",
+          "description": "XP earned in the current week."
+        },
+        "weekKey": {
+          "type": "string",
+          "description": "ISO week identifier string or empty."
+        },
+        "lessonsCompletedCount": {
+          "type": "integer",
+          "description": "Total completed lesson sessions."
+        },
+        "speakingSessionsCount": {
+          "type": "integer",
+          "description": "Total completed speaking practice attempts."
+        },
+        "speakingAccuracySum": {
+          "type": "integer",
+          "description": "Cumulative speaking accuracy percentages."
+        },
+        "vocabScore": {
+          "type": "integer",
+          "description": "Vocabulary confidence score (0-100)."
+        },
+        "grammarScore": {
+          "type": "integer",
+          "description": "Grammar confidence score (0-100)."
+        },
+        "listeningScore": {
+          "type": "integer",
+          "description": "Listening confidence score (0-100)."
+        },
+        "speakingScore": {
+          "type": "integer",
+          "description": "Speaking confidence score (0-100)."
+        },
+        "readingScore": {
+          "type": "integer",
+          "description": "Reading confidence score (0-100)."
+        },
+        "writingScore": {
+          "type": "integer",
+          "description": "Writing confidence score (0-100)."
+        },
+        "soundEffectsEnabled": {
+          "type": "boolean",
+          "description": "Whether spoken cues and chimes are enabled."
+        },
+        "speechRate": {
+          "type": "number",
+          "description": "Preferred Text-to-Speech rate (0.5-1.5)."
+        },
+        "completedMissionIds": {
+          "type": "array",
+          "description": "Completed daily mission identifiers (max 100)."
+        },
+        "completedStoryIds": {
+          "type": "array",
+          "description": "Completed interactive story adventure identifiers (max 100)."
+        },
+        "unlockedBadgeIds": {
+          "type": "array",
+          "description": "Unlocked achievement badge identifiers (max 50)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "level",
+        "onboardingDone",
+        "dailyGoalMinutes",
+        "xp",
+        "gems",
+        "hearts",
+        "streakDays",
+        "lastPracticeDate",
+        "todayXp",
+        "weeklyXp",
+        "weekKey",
+        "lessonsCompletedCount",
+        "speakingSessionsCount",
+        "speakingAccuracySum",
+        "vocabScore",
+        "grammarScore",
+        "listeningScore",
+        "speakingScore",
+        "readingScore",
+        "writingScore",
+        "soundEffectsEnabled",
+        "speechRate",
+        "completedMissionIds",
+        "completedStoryIds",
+        "unlockedBadgeIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Per-lesson completion metrics for a learner.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "lessonId": {
+          "type": "string",
+          "description": "Identifier matching the offline curriculum lesson ID."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["VOCABULARY", "GRAMMAR", "LISTENING", "SPEAKING", "READING", "WRITING", "DETECTIVE", "MISSION"]
+        },
+        "level": {
+          "type": "string",
+          "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"]
+        },
+        "bestAccuracy": {
+          "type": "integer",
+          "description": "Highest achieved percentage (0-100)."
+        },
+        "attempts": {
+          "type": "integer",
+          "description": "Number of attempts recorded."
+        },
+        "xpEarned": {
+          "type": "integer",
+          "description": "Cumulative XP earned from this lesson."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the learner has passed this lesson."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "lessonId",
+        "category",
+        "level",
+        "bestAccuracy",
+        "attempts",
+        "xpEarned",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GardenWord": {
+      "title": "GardenWord",
+      "description": "Personal vocabulary word planted in the Word Memory Garden for spaced revision.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "word": {
+          "type": "string",
+          "description": "English word or phrase (1-80 chars)."
+        },
+        "phonetic": {
+          "type": "string",
+          "description": "IPA phonetic transcription (0-80 chars)."
+        },
+        "meaning": {
+          "type": "string",
+          "description": "Clear learner definition (1-300 chars)."
+        },
+        "example": {
+          "type": "string",
+          "description": "Sample sentence showing natural usage (0-300 chars)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Topic tag (1-40 chars)."
+        },
+        "masteryStage": {
+          "type": "integer",
+          "description": "Growth stage 0 (seed) to 5 (mastered bloom)."
+        },
+        "intervalDays": {
+          "type": "integer",
+          "description": "Current spaced-repetition interval in days (0-365)."
+        },
+        "reviewCount": {
+          "type": "integer",
+          "description": "Total completed revision checks."
+        },
+        "nextReviewDate": {
+          "type": "string",
+          "description": "Scheduled next review date (YYYY-MM-DD)."
+        },
+        "lastReviewedDate": {
+          "type": "string",
+          "description": "Most recent review date (YYYY-MM-DD or empty)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "word",
+        "phonetic",
+        "meaning",
+        "example",
+        "category",
+        "masteryStage",
+        "intervalDays",
+        "reviewCount",
+        "nextReviewDate",
+        "lastReviewedDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TutorMessage": {
+      "title": "TutorMessage",
+      "description": "Persisted message turn in the live Parrot AI Tutor conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "topic": {
+          "type": "string",
+          "description": "Conversation topic key."
+        },
+        "sender": {
+          "type": "string",
+          "enum": ["USER", "TUTOR"]
+        },
+        "text": {
+          "type": "string",
+          "description": "Message body (1-4000 chars)."
+        },
+        "correction": {
+          "type": "string",
+          "description": "Optional grammar or phrasing suggestion (0-1000 chars)."
+        },
+        "createdAtMs": {
+          "type": "integer",
+          "description": "Client epoch millisecond ordering key."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "topic",
+        "sender",
+        "text",
+        "correction",
+        "createdAtMs",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/LearnerProfile" },
+      "description": "Primary learner profile and gamified progress document scoped to authenticated UID."
+    },
+    "/users/{userId}/lessonProgress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Subcollection storing completed lesson scores and attempts for each learner."
+    },
+    "/users/{userId}/gardenWords/{wordId}": {
+      "schema": { "$ref": "#/entities/GardenWord" },
+      "description": "Subcollection storing a learner's Word Memory Garden items and spaced-revision schedule."
+    },
+    "/users/{userId}/tutorMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/TutorMessage" },
+      "description": "Subcollection storing a learner's live Parrot AI Tutor conversation history."
+    }
+  }
+}

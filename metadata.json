@@ -1,0 +1,6 @@
+{
+  "name": "Parroty",
+  "description": "Gamified English learning app with 42+ offline lessons, endless practice generation, speaking practice, Word Memory Garden, interactive stories, and a live Parroty AI Tutor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,329 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL HELPERS ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isBoundedInt(val, minVal, maxVal) {
+      return val is int && val >= minVal && val <= maxVal;
+    }
+
+    function isBoundedStringList(val, maxItems) {
+      return val is list &&
+        val.size() <= maxItems &&
+        (val.size() == 0 || (val[0] is string && val[0].size() <= 80));
+    }
+
+    function isValidLevel(level) {
+      return level in ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'];
+    }
+
+    function isValidSupportLanguage(lang) {
+      return lang in [
+        'ENGLISH', 'HINGLISH', 'HINDI', 'PINGLISH', 'PUNJABI',
+        'URDU', 'URDULISH', 'BENGALI', 'GUJARATI', 'MARATHI',
+        'TAMIL', 'SPANISH', 'FRENCH', 'ARABIC'
+      ];
+    }
+
+    function isValidCategory(category) {
+      return category in ['VOCABULARY', 'GRAMMAR', 'LISTENING', 'SPEAKING', 'READING', 'WRITING', 'DETECTIVE', 'MISSION'];
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    // --- ENTITY VALIDATION BLUEPRINTS ---
+    function isValidLearnerProfile(data, userId) {
+      return data.userId == userId &&
+        isBoundedString(data.displayName, 1, 60) &&
+        isValidLevel(data.level) &&
+        (!('supportLanguage' in data) || isValidSupportLanguage(data.supportLanguage)) &&
+        data.onboardingDone is bool &&
+        isBoundedInt(data.dailyGoalMinutes, 5, 120) &&
+        isBoundedInt(data.xp, 0, 10000000) &&
+        isBoundedInt(data.gems, 0, 1000000) &&
+        isBoundedInt(data.hearts, 0, 5) &&
+        isBoundedInt(data.streakDays, 0, 100000) &&
+        isBoundedString(data.lastPracticeDate, 0, 20) &&
+        isBoundedInt(data.todayXp, 0, 100000) &&
+        isBoundedInt(data.weeklyXp, 0, 500000) &&
+        isBoundedString(data.weekKey, 0, 20) &&
+        isBoundedInt(data.lessonsCompletedCount, 0, 100000) &&
+        isBoundedInt(data.speakingSessionsCount, 0, 100000) &&
+        isBoundedInt(data.speakingAccuracySum, 0, 10000000) &&
+        isBoundedInt(data.vocabScore, 0, 100) &&
+        isBoundedInt(data.grammarScore, 0, 100) &&
+        isBoundedInt(data.listeningScore, 0, 100) &&
+        isBoundedInt(data.speakingScore, 0, 100) &&
+        isBoundedInt(data.readingScore, 0, 100) &&
+        isBoundedInt(data.writingScore, 0, 100) &&
+        data.soundEffectsEnabled is bool &&
+        data.speechRate is number && data.speechRate >= 0.5 && data.speechRate <= 1.5 &&
+        isBoundedStringList(data.completedMissionIds, 100) &&
+        isBoundedStringList(data.completedStoryIds, 100) &&
+        isBoundedStringList(data.unlockedBadgeIds, 50) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function learnerProfileKeys() {
+      return [
+        'userId',
+        'displayName',
+        'level',
+        'supportLanguage',
+        'onboardingDone',
+        'dailyGoalMinutes',
+        'xp',
+        'gems',
+        'hearts',
+        'streakDays',
+        'lastPracticeDate',
+        'todayXp',
+        'weeklyXp',
+        'weekKey',
+        'lessonsCompletedCount',
+        'speakingSessionsCount',
+        'speakingAccuracySum',
+        'vocabScore',
+        'grammarScore',
+        'listeningScore',
+        'speakingScore',
+        'readingScore',
+        'writingScore',
+        'soundEffectsEnabled',
+        'speechRate',
+        'completedMissionIds',
+        'completedStoryIds',
+        'unlockedBadgeIds',
+        'createdAt',
+        'updatedAt'
+      ];
+    }
+
+    function isValidLessonProgress(data, userId, lessonId) {
+      return data.userId == userId &&
+        data.lessonId == lessonId &&
+        isBoundedString(data.lessonId, 1, 64) &&
+        isValidCategory(data.category) &&
+        isValidLevel(data.level) &&
+        isBoundedInt(data.bestAccuracy, 0, 100) &&
+        isBoundedInt(data.attempts, 1, 10000) &&
+        isBoundedInt(data.xpEarned, 0, 100000) &&
+        data.completed is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function lessonProgressKeys() {
+      return [
+        'userId',
+        'lessonId',
+        'category',
+        'level',
+        'bestAccuracy',
+        'attempts',
+        'xpEarned',
+        'completed',
+        'createdAt',
+        'updatedAt'
+      ];
+    }
+
+    function isValidGardenWord(data, userId) {
+      return data.userId == userId &&
+        isBoundedString(data.word, 1, 80) &&
+        isBoundedString(data.phonetic, 0, 80) &&
+        isBoundedString(data.meaning, 1, 300) &&
+        isBoundedString(data.example, 0, 300) &&
+        isBoundedString(data.category, 1, 40) &&
+        isBoundedInt(data.masteryStage, 0, 5) &&
+        isBoundedInt(data.intervalDays, 0, 365) &&
+        isBoundedInt(data.reviewCount, 0, 10000) &&
+        isBoundedString(data.nextReviewDate, 1, 20) &&
+        isBoundedString(data.lastReviewedDate, 0, 20) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function gardenWordKeys() {
+      return [
+        'userId',
+        'word',
+        'phonetic',
+        'meaning',
+        'example',
+        'category',
+        'masteryStage',
+        'intervalDays',
+        'reviewCount',
+        'nextReviewDate',
+        'lastReviewedDate',
+        'createdAt',
+        'updatedAt'
+      ];
+    }
+
+    function isValidTutorMessage(data, userId) {
+      return data.userId == userId &&
+        isBoundedString(data.topic, 1, 60) &&
+        data.sender in ['USER', 'TUTOR'] &&
+        isBoundedString(data.text, 1, 4000) &&
+        isBoundedString(data.correction, 0, 1000) &&
+        isBoundedInt(data.createdAtMs, 0, 9999999999999) &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function tutorMessageKeys() {
+      return [
+        'userId',
+        'topic',
+        'sender',
+        'text',
+        'correction',
+        'createdAtMs',
+        'createdAt'
+      ];
+    }
+
+    // --- COLLECTION RULES ---
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(userId) &&
+        incoming().keys().hasAll(learnerProfileKeys()) &&
+        incoming().keys().hasOnly(learnerProfileKeys()) &&
+        isValidLearnerProfile(incoming(), userId);
+
+      allow update: if isValidLearnerProfile(incoming(), userId) &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          // Action: Onboarding or profile preferences update
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'level', 'supportLanguage', 'onboardingDone', 'dailyGoalMinutes',
+            'soundEffectsEnabled', 'speechRate', 'updatedAt'
+          ]) ||
+          // Action: Learning progress, hearts, gamification, or JSON backup restore
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'level', 'supportLanguage', 'onboardingDone', 'dailyGoalMinutes',
+            'xp', 'gems', 'hearts', 'streakDays', 'lastPracticeDate',
+            'todayXp', 'weeklyXp', 'weekKey', 'lessonsCompletedCount',
+            'speakingSessionsCount', 'speakingAccuracySum',
+            'vocabScore', 'grammarScore', 'listeningScore',
+            'speakingScore', 'readingScore', 'writingScore',
+            'soundEffectsEnabled', 'speechRate',
+            'completedMissionIds', 'completedStoryIds', 'unlockedBadgeIds',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /lessonProgress/{lessonId} {
+        allow get: if isOwner(userId) && isValidId(lessonId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(lessonId) &&
+          incoming().keys().hasAll(lessonProgressKeys()) &&
+          incoming().keys().hasOnly(lessonProgressKeys()) &&
+          isValidLessonProgress(incoming(), userId, lessonId);
+
+        allow update: if isValidLessonProgress(incoming(), userId, lessonId) &&
+          isOwner(userId) &&
+          isValidId(lessonId) &&
+          incoming().userId == existing().userId &&
+          incoming().lessonId == existing().lessonId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'category', 'level', 'bestAccuracy', 'attempts', 'xpEarned', 'completed', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(lessonId);
+      }
+
+      match /gardenWords/{wordId} {
+        allow get: if isOwner(userId) && isValidId(wordId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(wordId) &&
+          incoming().keys().hasAll(gardenWordKeys()) &&
+          incoming().keys().hasOnly(gardenWordKeys()) &&
+          isValidGardenWord(incoming(), userId);
+
+        allow update: if isValidGardenWord(incoming(), userId) &&
+          isOwner(userId) &&
+          isValidId(wordId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          (
+            // Action: Spaced repetition review
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'masteryStage', 'intervalDays', 'reviewCount',
+              'nextReviewDate', 'lastReviewedDate', 'updatedAt'
+            ]) ||
+            // Action: Edit word metadata or restore
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'word', 'phonetic', 'meaning', 'example', 'category',
+              'masteryStage', 'intervalDays', 'reviewCount',
+              'nextReviewDate', 'lastReviewedDate', 'updatedAt'
+            ])
+          );
+
+        allow delete: if isOwner(userId) && isValidId(wordId);
+      }
+
+      match /tutorMessages/{messageId} {
+        allow get: if isOwner(userId) && isValidId(messageId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(messageId) &&
+          incoming().keys().hasAll(tutorMessageKeys()) &&
+          incoming().keys().hasOnly(tutorMessageKeys()) &&
+          isValidTutorMessage(incoming(), userId);
+
+        // Messages are append-only once persisted
+        allow update: if false;
+
+        allow delete: if isOwner(userId) && isValidId(messageId);
+      }
+    }
+  }
+}
