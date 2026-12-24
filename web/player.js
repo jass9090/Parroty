@@ -29,20 +29,24 @@ function render(){
 check.addEventListener("click",()=>{
  if(answered||!lesson)return;const s=lesson.steps[index],k=kind(s);let ok=false,explain=s.explanation||s.coachingNote||s.ruleExplanation||"Keep practising!";
  if(k==="word")ok=true;
- else if(["choice","quiz","mission","listening","reading"].includes(k)){if(answer===null){feedback.textContent="Choose an answer first.";return;}ok=answer===s.correctIndex||answer===s.correct;}
+ else if(["choice","quiz","mission","listening","reading"].includes(k)){if(answer===null){feedback.textContent="Choose an answer first.";return;}const key=Number.isInteger(s.correctIndex)?s.correctIndex:(Number.isInteger(s.correct)?s.correct:-1);ok=answer===key;}
  else if(k==="fill"){if(answer===null){feedback.textContent="Choose a word first.";return;}const choices=s.wordChoices||s.acceptedAnswers||[];ok=(s.acceptedAnswers||[]).some(a=>norm(a)===norm(choices[answer]));}
  else if(k==="order"){const built=order.map(i=>s.scrambledTokens[i]).join(" ");if(order.length!==s.scrambledTokens.length){feedback.textContent="Use every word before checking.";return;}ok=norm(built)===norm(s.correctSentence);}
  else if(k==="detective"){if(answer===null){feedback.textContent="Tap the incorrect word first.";return;}ok=answer===s.errorTokenIndex;}
  else if(k==="writing"){const value=document.getElementById("writing-answer").value.trim(),words=value.split(/\s+/).filter(Boolean),required=s.requiredKeywords||[];if(!value){feedback.textContent="Write a sentence first.";return;}ok=words.length>=Number(s.minWords||4)&&required.every(w=>value.toLowerCase().includes(w.toLowerCase()));explain=(ok?"Good writing effort. ":"Try to meet the word count and include: "+required.join(", ")+". ")+(s.explanation||"")+" Model: "+(s.modelAnswer||"");}
  answered=true;if(ok)correct++;
- feedback.textContent=(ok?"Correct! 🌟 ":"Good try. ")+explain;
+ let correction="";
+ if(!ok&&["choice","quiz","mission","listening","reading"].includes(k)){const key=Number.isInteger(s.correctIndex)?s.correctIndex:(Number.isInteger(s.correct)?s.correct:-1);if(key>=0&&s.options?.[key])correction=" Correct answer: "+s.options[key]+".";}
+ if(!ok&&k==="detective")correction=" Correction: "+(s.correction||"Review the grammar rule.")+".";
+ if(k==="writing")correction=" Model answer: "+(s.modelAnswer||"Use the explanation to revise your sentence.");
+ feedback.textContent=(ok?"Correct! 🌟 ":"Good try. ")+explain+correction;
  stage.querySelectorAll("[data-answer],[data-token],[data-detect],#writing-answer").forEach(b=>b.disabled=true);
- if(k==="choice"||k==="quiz"||k==="mission"||k==="listening"||k==="reading"){stage.querySelectorAll("[data-answer]").forEach((b,i)=>{if(i===(s.correctIndex??s.correct))b.classList.add("correct");else if(i===answer)b.classList.add("incorrect");});}
+ if(k==="choice"||k==="quiz"||k==="mission"||k==="listening"||k==="reading"){const key=Number.isInteger(s.correctIndex)?s.correctIndex:(Number.isInteger(s.correct)?s.correct:-1);stage.querySelectorAll("[data-answer]").forEach((b,i)=>{if(i===key)b.classList.add("correct");else if(i===answer)b.classList.add("incorrect");});}
  check.classList.add("hidden");next.classList.remove("hidden");next.textContent=index===lesson.steps.length-1?"Finish lesson ✓":"Continue →";
 });
 next.addEventListener("click",()=>{
  if(index<lesson.steps.length-1){index++;render();return;}
- const store=JSON.parse(localStorage.getItem("parrotyWebPractice")||"{}");store[lesson.sourceId||lesson.id||"mix"]={completedAt:new Date().toISOString(),score:correct,total:lesson.steps.length};localStorage.setItem("parrotyWebPractice",JSON.stringify(store));
+ let store={};try{store=JSON.parse(localStorage.getItem("parrotyWebPractice")||"{}");}catch(_){store={};}store[lesson.sourceId||lesson.id||"mix"]={completedAt:new Date().toISOString(),score:correct,total:lesson.steps.length,xp:Number(lesson.xp||lesson.xpReward||0)};localStorage.setItem("parrotyWebPractice",JSON.stringify(store));
  stage.innerHTML='<div class="completion-card"><div class="completion-icon">🎉</div><span class="eyebrow">LESSON COMPLETE</span><h1>Look at you go!</h1><p>You finished '+esc(lesson.title)+'. Every bit of practice makes a difference.</p><div class="completion-score">⭐ '+Number(lesson.xp||lesson.xpReward||0)+' XP　•　'+correct+'/'+lesson.steps.length+' correct</div><a class="primary-button" href="./lessons.html">Back to learning path →</a></div>';
  document.getElementById("progress-fill").style.width="100%";document.getElementById("step-count").textContent="Done";next.classList.add("hidden");
 });
