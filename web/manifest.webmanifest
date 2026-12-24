@@ -1,0 +1,11 @@
+{
+  "name": "Parroty — Learn English",
+  "short_name": "Parroty",
+  "description": "Your playful English learning space",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7fbf7",
+  "theme_color": "#f7fbf7",
+  "icons": []
+}
