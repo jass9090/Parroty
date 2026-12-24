@@ -1,1 +1,1 @@
-{"name":"Parroty","short_name":"Parroty","start_url":"./","scope":"./","display":"standalone","background_color":"#fdf6ea","theme_color":"#00897b","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"Parroty","short_name":"Parroty","start_url":"./?v=5","scope":"./","display":"standalone","background_color":"#fdf6ea","theme_color":"#00897b","icons":[{"src":"icon.svg?v=5","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
