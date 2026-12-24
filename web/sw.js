@@ -1,4 +1,4 @@
-const CACHE = "parroty-web-shell-v7";
+const CACHE = "parroty-web-shell-v8";
 const SHELL = ["./","./index.html","./styles.css","./app.js","./firebase-config.js","./manifest.webmanifest","./lessons.html","./lesson-data.js","./curated-lessons.js","./endless-engine.js","./lessons.js","./player.html","./player.js"];
 self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL))));
 self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))));
