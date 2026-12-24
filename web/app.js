@@ -5,6 +5,14 @@ import { firebaseConfig, firestoreDatabaseId } from "./firebase-config.js";
 
 const $ = (id) => document.getElementById(id);
 const welcome = $("welcome"), dashboard = $("dashboard"), signInButton = $("signin");
+const languageSelect = $("support-language");
+if (languageSelect) {
+  languageSelect.value = localStorage.getItem("parrotySupportLanguage") || "ENGLISH";
+  languageSelect.addEventListener("change", () => {
+    localStorage.setItem("parrotySupportLanguage", languageSelect.value);
+    $("language-status").textContent = "Saved on this device. Full translated explanations are not connected yet.";
+  });
+}
 let auth, db, provider;
 const showError = (message) => { $("error-panel").textContent = message; $("error-panel").classList.remove("hidden"); };
 const clearError = () => { $("error-panel").textContent = ""; $("error-panel").classList.add("hidden"); };
@@ -61,7 +69,7 @@ async function loadLearnerData(user) {
     $("xp").textContent = p.xp ?? 0; $("gems").textContent = p.gems ?? 0;
     $("hearts").textContent = p.hearts ?? 5; $("lessons").textContent = p.lessonsCompletedCount ?? 0;
     $("streak").textContent = "🔥 " + (p.streakDays ?? 0) + " day streak";
-    $("progress-note").textContent = (p.supportLanguage || "ENGLISH") + " • " + (p.dailyGoalMinutes ?? 15) + " min daily goal";
+    if ($("progress-note")) $("progress-note").textContent = (p.supportLanguage || "ENGLISH") + " • " + (p.dailyGoalMinutes ?? 15) + " min daily goal";
     const [words, messages, progress] = await Promise.all([
       getDocs(collection(db, "users", user.uid, "gardenWords")),
       getDocs(query(collection(db, "users", user.uid, "tutorMessages"), orderBy("createdAtMs","desc"), limit(50))),
