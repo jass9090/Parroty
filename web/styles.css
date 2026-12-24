@@ -10,3 +10,6 @@
 
 .endless-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.endless-controls label{font-size:12px;font-weight:800;color:#66816a}.endless-controls select{border:1px solid #dce9d9;border-radius:12px;padding:11px 12px;background:#fff;color:#355640;font:inherit;font-size:13px;max-width:100%}
 @media(max-width:600px){.endless-controls{width:100%}.endless-controls select{flex:1;min-width:145px}.endless-controls #new-set{width:100%}}
+
+.language-preference{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0;padding:16px 18px;background:#f7fbf5;border:1px solid #e1ecdc;border-radius:16px}.language-preference label{font-weight:800;color:#385a42;font-size:13px}.language-preference select{border:1px solid #dce9d9;border-radius:10px;padding:10px 12px;background:white;color:#355640;font:inherit}.language-preference small{flex-basis:100%;color:#7a8a7c;font-size:11px}
+@media(max-width:600px){.language-preference{align-items:stretch}.language-preference select{width:100%}}
