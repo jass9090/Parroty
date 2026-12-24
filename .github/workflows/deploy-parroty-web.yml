@@ -26,7 +26,8 @@ jobs:
       - name: Build Android-compatible PWA icons
         run: |
           base64 -d web/icons/icon-192.png.b64 > web/icons/icon-192.png
-          convert web/icons/icon-192.png -resize 512x512 web/icons/icon-512.png
+          python -m pip install --quiet Pillow
+          python -c "from PIL import Image; Image.open('web/icons/icon-192.png').resize((512,512), Image.Resampling.LANCZOS).save('web/icons/icon-512.png')"
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
