@@ -31,6 +31,10 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Install required Android SDK packages
+        run: |
+          sdkmanager --install "platform-tools" "platforms;android-36-ext1" "build-tools;36.0.0"
+
       - name: Create temporary debug signing key
         run: |
           mkdir -p "$HOME/.android"
