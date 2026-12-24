@@ -1,4 +1,4 @@
-// Faithful browser data port of the first seven Beginner lessons in
+// Faithful browser data port of the first eight Beginner lessons in
 // app/src/main/java/com/example/data/curriculum/OfflineLessons.kt (main branch).
 // Keep source wording, answers and explanations aligned with the Android curriculum.
 const W=(id,word,phonetic,partOfSpeech,meaning,exampleSentence,categoryTag)=>({type:"WordIntroStep",id,word,phonetic,partOfSpeech,meaning,exampleSentence,categoryTag});
@@ -47,5 +47,11 @@ R("br2","Morning at Cedar Park","Every Sunday, Elena walks to Cedar Park with he
 {id:"beg_writing_intro",unitTitle:"Unit 2 · Daily Talk",title:"Write About Your Day",description:"Draft real short English sentences with instant feedback.",category:"WRITING",level:"BEGINNER",estimatedMinutes:5,xpReward:40,iconKey:"edit",steps:[
 T("bw1","Introduce yourself in one or two sentences. Mention your name and that you are learning English.","Hi, my name is Priya and I am learning English every day.",["english"],5,"Include a clear greeting, your name, and a complete verb like 'am learning'."),
 T("bw2","Write one sentence about something you enjoy doing in the morning.","In the morning, I drink tea and listen to calm music.",["morning"],5,"Time expressions like 'In the morning' make simple sentences vivid and natural.")
+]}
+,
+{id:"beg_mission_cafe",unitTitle:"Unit 2 · Real-Life Mission",title:"Mission: Order at a Café",description:"Practice ordering food and drinks politely at a busy counter.",category:"MISSION",level:"BEGINNER",estimatedMinutes:5,xpReward:45,iconKey:"target",steps:[
+G("bmc1","Sunnybean Café","Barista","Good afternoon! What can I get started for you today?",["I'd like a medium iced latte, please.","Give me coffee right now.","Coffee is brown and hot.","Yesterday I drank juice."],0,"'I'd like..., please' is warm, natural, and polite in any café."),
+G("bmc2","Sunnybean Café","Barista","Sure thing! Would you like that for here or to go?",["Yes, I go to work.","To go, please.","Here is my phone number.","No, thank you yesterday."],1,"Say 'For here' to stay inside, or 'To go, please' for takeaway."),
+G("bmc3","Sunnybean Café","Barista","Your total is four dollars and fifty cents. Card or cash?",["I'll pay by card, thank you.","Four dollars is a tall tree.","Please eat the receipt.","I don't know my beverage."],0,"'I'll pay by card' or 'In cash, please' keeps checkout smooth.")
 ]}
 ];
