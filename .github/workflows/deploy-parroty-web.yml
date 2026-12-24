@@ -23,6 +23,10 @@ jobs:
     steps:
       - name: Check out web-port
         uses: actions/checkout@v4
+      - name: Build Android-compatible PWA icons
+        run: |
+          base64 -d web/icons/icon-192.png.b64 > web/icons/icon-192.png
+          convert web/icons/icon-192.png -resize 512x512 web/icons/icon-512.png
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
