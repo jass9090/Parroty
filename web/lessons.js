@@ -1,7 +1,8 @@
-import { createPracticeSet } from "./lesson-data.js";
+import { generateEndlessLesson } from "./endless-engine.js";
 import { CURATED_LESSONS } from "./curated-lessons.js";
 const list=document.getElementById("lesson-list");
 const saved=()=>JSON.parse(localStorage.getItem("parrotyWebPractice")||"{}");
+let endlessSession=Number(localStorage.getItem("parrotyEndlessSession")||0);
 const iconFor={VOCABULARY:"📚",GRAMMAR:"✍️",DETECTIVE:"🕵️",LISTENING:"🎧",READING:"📖",WRITING:"📝",MISSION:"🎯"};
 function render(){
  const done=saved();
@@ -12,7 +13,8 @@ function render(){
 }
 function launch(id){
  const curated=CURATED_LESSONS.find(lesson=>lesson.id===id);
- const set=curated?{...curated,sourceId:id,xp:curated.xpReward}: {...createPracticeSet(),sourceId:id};
+ endlessSession+=1; localStorage.setItem("parrotyEndlessSession",String(endlessSession));
+ const set=curated?{...curated,sourceId:id,xp:curated.xpReward}: generateEndlessLesson("BEGINNER",endlessSession);
  sessionStorage.setItem("parrotyActiveLesson",JSON.stringify(set));
  location.href="./player.html";
 }
