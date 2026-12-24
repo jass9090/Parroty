@@ -1,8 +1,8 @@
 // Public Firebase Web App configuration.
-// Fill these values from Firebase Console > Project settings > Your apps > Parroty web.
+// Values copied from Firebase Console > Project settings > Your apps > Parroty web.
 // Never put service-account JSON, private keys, or server secrets in this file.
 export const firebaseConfig = {
-  apiKey: "PASTE_FIREBASE_WEB_API_KEY",
+  apiKey: "AIzaSyCN3UxI6-nrsjDP3YPdWDlB0sucUxOpIjI",
   authDomain: "gen-lang-client-0107001732.firebaseapp.com",
   projectId: "gen-lang-client-0107001732",
   storageBucket: "gen-lang-client-0107001732.firebasestorage.app",
