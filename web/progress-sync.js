@@ -39,7 +39,7 @@ function boundedList(value, max) {
 export async function syncLessonCompletion(lesson, accuracyPercent) {
   const user = auth.currentUser;
   if (!user) throw new Error("Google sign-in required before cloud progress can sync.");
-  const lessonId = String(lesson.sourceId || lesson.id || "").trim();
+  const lessonId = String(lesson.id || lesson.sourceId || "").trim();
   if (!/^[a-zA-Z0-9_-]{1,64}$/.test(lessonId)) throw new Error("This generated lesson has no valid permanent lesson ID; cloud progress was not changed.");
   const categories = ["VOCABULARY","GRAMMAR","LISTENING","SPEAKING","READING","WRITING","DETECTIVE","MISSION"];
   const levels = ["BEGINNER","INTERMEDIATE","ADVANCED"];
