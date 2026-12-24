@@ -47,7 +47,7 @@ const dialogues=[
 const themes=["Daily Fluency Sprint","Confidence Booster","Real-World Express","Smart Vocabulary Mix","Grammar Power-Up","Parroty Challenge","Quick Mastery Drill","Everyday Talk Studio","Fluency Rocket","Memory Spark Session"];
 const shuffle=a=>[...a].sort(()=>Math.random()-.5);
 export function generateEndlessLesson(level="BEGINNER",sessionNumber=1){
- const stamp=Date.now(), pick=arr=>shuffle(arr.filter(x=>x.level===level).length>=2?arr.filter(x=>x.level===level):arr);
+ const stamp=Date.now(), pick=arr=>{const matching=arr.filter(x=>(x.level||x[0])===level);return shuffle(matching.length>=2?matching:arr);};
  const w=pick(words),f=pick(fills),d=pick(detectives),o=pick(orders),g=pick(dialogues),steps=[];
  const word=w[0],target=w[1]||w[0];
  steps.push({type:"WordIntroStep",id:"ew1_"+stamp,word:word.word,phonetic:word.phonetic,partOfSpeech:word.partOfSpeech,meaning:word.meaning,exampleSentence:word.example,categoryTag:word.tag});
