@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#00897b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg"><title>Parroty</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#00897b"><link rel="manifest" href="manifest.webmanifest?v=5"><link rel="icon" type="image/svg+xml" href="icon.svg?v=5"><link rel="apple-touch-icon" href="icon.svg?v=5"><title>Parroty</title><style>
 :root{--bg:#fdf6ea;--card:#fff;--t:#10233f;--line:#e8ddc8;--p:#00897b;--pd:#00695c;--g:#1faa59;--gd:#13803f;--y:#ffc83d;--c:#ff7a66}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1b1e;--card:#162a2e;--t:#eef7f5;--line:#2e4a4e;color-scheme:dark}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin:10px 0;text-align:left}
@@ -94,5 +94,5 @@ function out(){wipe();el('h1','💔 Hearts khatam');el('button','Try again','go'
 function end(){const gain=S.done[l.id]?10:l.xpReward;S.done[l.id]=1;S.xp+=gain;(S.log??={})[day()]=(S.log[day()]||0)+gain;(S.hist??=[]).unshift([day(),l.title,gain,wrong]);S.hist.length=Math.min(S.hist.length,30);if(S.last!=day()){S.streak=S.last==day(1)?S.streak+1:1;S.last=day()}save();
 el('h1','🎉 Lesson complete!');el('h2',`+${gain} XP · 🔥 ${S.streak}`);el('p','Mistakes: '+wrong);el('button','Continue','go',home)}
 show()}
-home();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+home();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=5',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 </script></body></html>
