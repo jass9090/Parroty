@@ -7,3 +7,6 @@
 
 /* Support for the full native lesson-step family */
 .token-bank{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}.token-button{border:1.5px solid #dce9d9;background:#f7fbf5;color:#355640;border-radius:12px;padding:12px 15px;font-weight:800;cursor:pointer}.token-button.selected,.token-button.used{background:#e7f2df;border-color:#82a96a;opacity:.55}.built-sentence{min-height:32px;padding:12px;background:#f1f7ed;border-radius:12px;color:#345640;font-weight:700}.reading-passage{padding:17px;background:#f2f7ef;border-radius:14px;line-height:1.75;color:#425c49}.scenario-line{color:#66835f;font-size:13px;font-weight:700}#writing-answer{width:100%;border:1.5px solid #dce9d9;border-radius:14px;padding:14px;font:inherit;line-height:1.5;color:#294c3a;resize:vertical}
+
+.endless-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.endless-controls label{font-size:12px;font-weight:800;color:#66816a}.endless-controls select{border:1px solid #dce9d9;border-radius:12px;padding:11px 12px;background:#fff;color:#355640;font:inherit;font-size:13px;max-width:100%}
+@media(max-width:600px){.endless-controls{width:100%}.endless-controls select{flex:1;min-width:145px}.endless-controls #new-set{width:100%}}
