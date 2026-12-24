@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 import { firebaseConfig, firestoreDatabaseId } from "./firebase-config.js";
 
 const $ = (id) => document.getElementById(id);
@@ -21,7 +21,7 @@ const configReady = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("
 if (!configReady) {
   signInButton.disabled = true;
   signInButton.textContent = "Firebase setup needed";
-  showError("The Parroty Web App is registered. To connect this browser build, add its Web API key to web/firebase-config.js in the GitHub web-port branch. Do not add service-account keys or private secrets.");
+  showError("The Parroty Web App is registered. Add its Web API key to web/firebase-config.js in the GitHub web-port branch. Never add service-account keys or private secrets.");
 } else {
   try {
     const app = initializeApp(firebaseConfig);
@@ -51,24 +51,64 @@ if (!configReady) {
   } catch (error) { showError("Firebase could not initialize: " + error.message); }
 }
 
+// Mirrors LearningRepository.freshProfileMap() in the Android app.
+// Creates a profile only when this Google account has no existing learner document.
+async function createDefaultLearnerProfile(user, profileRef) {
+  const displayName = (user.displayName || "Learner").trim().slice(0, 60) || "Learner";
+  await setDoc(profileRef, {
+    userId: user.uid,
+    displayName,
+    level: "BEGINNER",
+    supportLanguage: "ENGLISH",
+    onboardingDone: false,
+    dailyGoalMinutes: 15,
+    xp: 0,
+    gems: 0,
+    hearts: 5,
+    streakDays: 0,
+    lastPracticeDate: "",
+    todayXp: 0,
+    weeklyXp: 0,
+    weekKey: "",
+    lessonsCompletedCount: 0,
+    speakingSessionsCount: 0,
+    speakingAccuracySum: 0,
+    vocabScore: 0,
+    grammarScore: 0,
+    listeningScore: 0,
+    speakingScore: 0,
+    readingScore: 0,
+    writingScore: 0,
+    soundEffectsEnabled: true,
+    speechRate: 0.9,
+    completedMissionIds: [],
+    completedStoryIds: [],
+    unlockedBadgeIds: [],
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp()
+  });
+}
+
 async function loadLearnerData(user) {
   $("sync-status").textContent = "Connecting securely to your existing Parroty profile…";
   try {
     const profileRef = doc(db, "users", user.uid);
-    const profileSnap = await getDoc(profileRef);
+    let profileSnap = await getDoc(profileRef);
     if (!profileSnap.exists()) {
-      $("greeting").textContent = "Welcome, " + (user.displayName || "learner") + "!";
-      $("subgreeting").textContent = "Your Parroty profile is not created yet. Complete onboarding in the Android app first.";
-      $("sync-status").textContent = "Signed in successfully. No learner profile exists for this Google account yet.";
-      return;
+      await createDefaultLearnerProfile(user, profileRef);
+      profileSnap = await getDoc(profileRef);
     }
+    if (!profileSnap.exists()) throw new Error("Profile creation did not return a learner document.");
     const p = profileSnap.data();
     $("greeting").textContent = "Welcome back, " + (p.displayName || user.displayName || "learner") + "!";
-    $("subgreeting").textContent = "A little practice today keeps your progress growing.";
+    $("subgreeting").textContent = p.onboardingDone
+      ? "A little practice today keeps your progress growing."
+      : "Your account is ready. Your learning profile is using the beginner defaults for now.";
     $("level").textContent = (p.level || "BEGINNER").replaceAll("_"," ");
     $("xp").textContent = p.xp ?? 0; $("gems").textContent = p.gems ?? 0;
     $("hearts").textContent = p.hearts ?? 5; $("lessons").textContent = p.lessonsCompletedCount ?? 0;
     $("streak").textContent = "🔥 " + (p.streakDays ?? 0) + " day streak";
+    if (languageSelect) languageSelect.value = p.supportLanguage || "ENGLISH";
     if ($("progress-note")) $("progress-note").textContent = (p.supportLanguage || "ENGLISH") + " • " + (p.dailyGoalMinutes ?? 15) + " min daily goal";
     const [words, messages, progress] = await Promise.all([
       getDocs(collection(db, "users", user.uid, "gardenWords")),
@@ -82,7 +122,7 @@ async function loadLearnerData(user) {
     console.error(error);
     $("sync-status").textContent = "Google sign-in succeeded, but data could not be loaded.";
     showError(error.code === "permission-denied"
-      ? "Firestore denied this request. We must compare the web request paths with the existing rules before changing anything."
+      ? "Firestore denied this request. Check that the existing Firestore rules are published for the named Parroty database."
       : "Could not load Parroty data: " + (error.message || "Unknown error"));
   }
 }
