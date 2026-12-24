@@ -116,4 +116,23 @@ G("amg_1","Annual Performance Check-In","Director","What achievement are you mos
 G("amg_2","Annual Performance Check-In","Director","Where would you like to stretch your skills over the next six months?",["I'd love to lead one cross-team project and strengthen my executive presentations.","I prefer never learning any new tools.","Give me a surprise next December."],0,"Specific, forward-looking goals make it easy for mentors to sponsor your growth."),
 T("amg_3","Write one confident sentence thanking a mentor and asking for one area you can improve.","Thank you for the feedback — what is one skill I should focus on to improve next quarter?",["feedback","improve"],8,"Asking for 'one skill' invites specific, actionable advice instead of vague praise.")
 ]}
+,
+{id:"adv_negotiation",unitTitle:"Unit 5 · Executive & Academic",title:"Diplomatic Negotiation Phrases",description:"Disagree gracefully, propose compromises, and build consensus.",category:"MISSION",level:"ADVANCED",estimatedMinutes:6,xpReward:70,iconKey:"handshake",steps:[
+W("aneg_1","Meet halfway","/miːt ˌhæfˈweɪ/","idiom","To compromise so both sides adjust slightly and reach agreement.","If you can confirm delivery by Friday, we can meet halfway on pricing.","Strategy"),
+G("aneg_2","Vendor Call","Partner","Our full rollout takes twelve weeks, not six.",["I appreciate the timeline constraint. Could we launch a lean pilot in six weeks instead?","That's totally impossible and unfair.","Okay, let's cancel everything."],0,"Acknowledging constraints before proposing an alternative keeps discussions constructive."),
+F("aneg_3","We are open to your proposal, ____ that QA testing stays unhurried.",["provided"],["provided","despite","unless","whereas"],"'Provided that' introduces a clear condition formally and concisely.")
+]},
+{id:"adv_storytelling_verbs",unitTitle:"Unit 5 · Executive & Academic",title:"Vivid Verbs for Storytelling",description:"Swap tired verbs like 'said' and 'went' for precise, memorable choices.",category:"VOCABULARY",level:"ADVANCED",estimatedMinutes:5,xpReward:65,iconKey:"sparkles",steps:[
+W("asv_1","Sparked","/spɑːrkt/","verb","Caused a sudden lively reaction, idea, or discussion.","Her honest question sparked a breakthrough across the design team.","Writing"),
+M("asv_2","Which verb best replaces 'very clearly explained'?",["Articulated","Whispered","Avoided","Guessed"],0,"'Articulated' conveys precision, fluency, and clarity in a single word."),
+F("asv_3","The team ____ through the early setback and shipped ahead of target.",["persevered"],["persevered","vanished","stumbled","postponed"],"'Persevered' means continuing steadily despite difficulty.")
+]},
+{id:"adv_critical_reading",unitTitle:"Unit 5 · Executive & Academic",title:"Reading Between the Lines",description:"Detect subtle tone, assumptions, and implied meaning in articles.",category:"READING",level:"ADVANCED",estimatedMinutes:6,xpReward:70,iconKey:"book",steps:[
+R("acr_1","Urban Mobility Editorial","While expanding expressways occasionally eases congestion for a single season, cities that invest simultaneously in rapid transit and shaded walkways consistently report cleaner air and steadier foot traffic for local shops.","What is the author's main takeaway?",["Wider highways alone permanently solve traffic.","Balanced transit and walkable streets create lasting city benefits.","Local shops dislike pedestrians.","Walking is slower than driving everywhere."],1,"Notice the contrast between 'occasionally eases... for a single season' and 'consistently report'."),
+D("acr_2","Case #312: Academic Precision",["The","data","strongly","suggests","that","more","research","are","needed."],7,"is","'Research' is uncountable, so it pairs with singular 'is needed'.")
+]},
+{id:"adv_mission_leadership",unitTitle:"Unit 5 · Executive & Academic",title:"Mission: Leading a Team Retro",description:"Celebrate wins, surface blockers safely, and align on next steps.",category:"MISSION",level:"ADVANCED",estimatedMinutes:6,xpReward:75,iconKey:"trophy",steps:[
+G("aml_1","Sprint Retrospective","Engineer","Honestly, unclear handoffs slowed us down twice this week.",["Thank you for flagging that early. What one checklist tweak would prevent it next sprint?","Stop complaining and work faster.","Ignore it until next year."],0,"Strong leaders reward candor and immediately pivot to one practical solution."),
+T("aml_2","Write a concise 1–2 sentence team note thanking everyone for a tough launch and inviting feedback.","Huge thanks to everyone for pulling together on this launch — please share one thing we should keep or improve for next time.",["launch","feedback"],8,"Pairing appreciation with an open feedback invitation builds psychological safety.")
+]}
 ];
