@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7fbf7">
+  <meta name="description" content="Parroty — playful English learning with lessons, speaking, stories and an AI tutor.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Parroty — Learn English</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Parroty home"><span class="brand-mark">🦜</span><span>parroty</span></a>
+      <div class="top-actions"><span id="streak" class="pill">🔥 0 day streak</span><button id="signout" class="text-button hidden">Sign out</button></div>
+    </header>
+    <main>
+      <section id="welcome" class="welcome-panel">
+        <div class="hero-copy">
+          <span class="eyebrow">A little practice. A lot of progress.</span>
+          <h1>Make English<br><em>your superpower.</em></h1>
+          <p>Learn step by step with your own learning path, vocabulary garden and friendly tutor.</p>
+          <button id="signin" class="primary-button">Continue with Google <span>→</span></button>
+          <p class="microcopy">Your progress syncs to your existing Parroty account.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="parrot">🦜</div><div class="float-card card-one">✨ Keep growing!</div><div class="float-card card-two">A1 → C1</div></div>
+      </section>
+
+      <section id="dashboard" class="hidden">
+        <div class="greeting-row"><div><span class="eyebrow">YOUR LEARNING SPACE</span><h1 id="greeting">Welcome back!</h1><p id="subgreeting">Your next small step starts here.</p></div><div class="level-chip" id="level">BEGINNER</div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>⭐ Total XP</span><strong id="xp">0</strong><small>Every lesson counts</small></article>
+          <article class="stat-card"><span>💎 Gems</span><strong id="gems">0</strong><small>Earned by learning</small></article>
+          <article class="stat-card"><span>❤️ Hearts</span><strong id="hearts">5</strong><small>Keep trying</small></article>
+          <article class="stat-card"><span>📚 Lessons</span><strong id="lessons">0</strong><small>Completed so far</small></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Your learning garden</h2></div><span class="leaf">🌱</span></div>
+        <div class="feature-grid">
+          <article class="feature-card featured"><span class="feature-icon">🗺️</span><div><h3>Learning path</h3><p>Continue your English journey with bite-sized lessons.</p><span class="feature-note" id="progress-note">Your progress is ready to sync.</span></div></article>
+          <article class="feature-card"><span class="feature-icon">🌼</span><div><h3>Vocabulary garden</h3><p><strong id="word-count">0</strong> saved words growing in your garden.</p></div></article>
+          <article class="feature-card"><span class="feature-icon">💬</span><div><h3>AI tutor</h3><p><strong id="message-count">0</strong> saved tutor messages.</p></div></article>
+        </div>
+        <div class="notice" id="sync-status" role="status">Connected to your Parroty learning account.</div>
+      </section>
+      <section id="error-panel" class="error-panel hidden" role="alert"></section>
+    </main>
+    <footer>Made for curious learners <span>♥</span> Parroty</footer>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
