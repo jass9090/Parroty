@@ -1,3 +1,4 @@
+import { syncLessonCompletion } from "./progress-sync.js";
 const lesson=JSON.parse(sessionStorage.getItem("parrotyActiveLesson")||"null");
 const stage=document.getElementById("lesson-stage"),check=document.getElementById("check-answer"),next=document.getElementById("next-step"),feedback=document.getElementById("feedback");
 if(!lesson){stage.innerHTML='<h2>No lesson selected</h2><p>Please return to the learning path.</p><a href="./lessons.html">Open lessons</a>';check.classList.add("hidden");}
@@ -44,10 +45,19 @@ check.addEventListener("click",()=>{
  if(k==="choice"||k==="quiz"||k==="mission"||k==="listening"||k==="reading"){const key=Number.isInteger(s.correctIndex)?s.correctIndex:(Number.isInteger(s.correct)?s.correct:-1);stage.querySelectorAll("[data-answer]").forEach((b,i)=>{if(i===key)b.classList.add("correct");else if(i===answer)b.classList.add("incorrect");});}
  check.classList.add("hidden");next.classList.remove("hidden");next.textContent=index===lesson.steps.length-1?"Finish lesson ✓":"Continue →";
 });
-next.addEventListener("click",()=>{
+next.addEventListener("click",async()=>{
  if(index<lesson.steps.length-1){index++;render();return;}
- let store={};try{store=JSON.parse(localStorage.getItem("parrotyWebPractice")||"{}");}catch(_){store={};}store[lesson.sourceId||lesson.id||"mix"]={completedAt:new Date().toISOString(),score:correct,total:lesson.steps.length,xp:Number(lesson.xp||lesson.xpReward||0)};localStorage.setItem("parrotyWebPractice",JSON.stringify(store));
- stage.innerHTML='<div class="completion-card"><div class="completion-icon">🎉</div><span class="eyebrow">LESSON COMPLETE</span><h1>Look at you go!</h1><p>You finished '+esc(lesson.title)+'. Every bit of practice makes a difference.</p><div class="completion-score">⭐ '+Number(lesson.xp||lesson.xpReward||0)+' XP　•　'+correct+'/'+lesson.steps.length+' correct</div><a class="primary-button" href="./lessons.html">Back to learning path →</a></div>';
- document.getElementById("progress-fill").style.width="100%";document.getElementById("step-count").textContent="Done";next.classList.add("hidden");
+ next.disabled=true;next.textContent="Saving progress…";
+ const accuracy=Math.round((correct/Math.max(1,lesson.steps.length))*100);
+ let cloudResult=null,cloudError="";
+ try{cloudResult=await syncLessonCompletion(lesson,accuracy);}
+ catch(error){cloudError=error.message||"Cloud sync could not be completed.";}
+ let store={};try{store=JSON.parse(localStorage.getItem("parrotyWebPractice")||"{}");}catch(_){store={};}
+ store[lesson.sourceId||lesson.id||"mix"]={completedAt:new Date().toISOString(),score:correct,total:lesson.steps.length,accuracy,xp:cloudResult?.xpEarned||0,cloudSynced:Boolean(cloudResult?.cloudSynced)};
+ localStorage.setItem("parrotyWebPractice",JSON.stringify(store));
+ const rewardText=cloudResult?("⭐ "+cloudResult.xpEarned+" XP　•　💎 "+cloudResult.gemsEarned+" gems"):"Cloud rewards not saved";
+ const syncNote=cloudResult?"Progress synced to your Parroty account.":("This lesson is saved on this device only. "+cloudError);
+ stage.innerHTML='<div class="completion-card"><div class="completion-icon">🎉</div><span class="eyebrow">LESSON COMPLETE</span><h1>Look at you go!</h1><p>You finished '+esc(lesson.title)+'. Every bit of practice makes a difference.</p><div class="completion-score">'+rewardText+'　•　'+correct+'/'+lesson.steps.length+' correct</div><p class="word-hint">'+esc(syncNote)+'</p><a class="primary-button" href="./lessons.html">Back to learning path →</a></div>';
+ document.getElementById("progress-fill").style.width="100%";document.getElementById("step-count").textContent="Done";next.classList.add("hidden");next.disabled=false;
 });
 if(lesson)render();
