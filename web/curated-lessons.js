@@ -54,4 +54,17 @@ G("bmc1","Sunnybean Café","Barista","Good afternoon! What can I get started for
 G("bmc2","Sunnybean Café","Barista","Sure thing! Would you like that for here or to go?",["Yes, I go to work.","To go, please.","Here is my phone number.","No, thank you yesterday."],1,"Say 'For here' to stay inside, or 'To go, please' for takeaway."),
 G("bmc3","Sunnybean Café","Barista","Your total is four dollars and fifty cents. Card or cash?",["I'll pay by card, thank you.","Four dollars is a tall tree.","Please eat the receipt.","I don't know my beverage."],0,"'I'll pay by card' or 'In cash, please' keeps checkout smooth.")
 ]}
+,
+{id:"beg_time_routines",unitTitle:"Unit 3 · Everyday World",title:"Time, Days & Routines",description:"Talk naturally about clock times, weekdays, and morning schedules.",category:"VOCABULARY",level:"BEGINNER",estimatedMinutes:4,xpReward:35,iconKey:"schedule",steps:[
+W("btr_1","Schedule","/ˈskedʒuːl/","noun","A plan showing when tasks or events will happen.","My morning schedule starts with tea at seven.","Daily Life"),
+L("btr_2","The bus arrives at half past eight every Monday.","What time does the bus arrive?",["8:00","8:15","8:30","9:30"],2,"'Half past eight' means thirty minutes after eight (8:30)."),
+F("btr_3","We always visit our grandparents ___ Sunday.",["on"],["in","on","at","by"],"Use 'on' before specific days of the week (on Monday, on Sunday)."),
+O("btr_4","Put the daily routine sentence in order:",["at","I","six","up","wake","o'clock."],"I wake up at six o'clock.","Use 'at' for exact clock times: wake up + at + time.")
+]},
+{id:"beg_mission_clinic",unitTitle:"Unit 3 · Everyday World",title:"Mission: Visiting a Clinic",description:"Explain simple symptoms and book an appointment calmly.",category:"MISSION",level:"BEGINNER",estimatedMinutes:4,xpReward:40,iconKey:"medical_services",steps:[
+W("bmc_1","Appointment","/əˈpɔɪntmənt/","noun","A fixed time arranged to meet someone, such as a doctor.","I have a doctor's appointment at three o'clock.","Health"),
+G("bmc_2","Neighborhood Clinic","Receptionist","Good afternoon! How can I help you today?",["I would like to see a doctor. I have a sore throat.","Give medicine table now.","I am eating a chair."],0,"'I would like to...' is polite and clear at any clinic desk."),
+M("bmc_3","Which sentence clearly says when a headache started?",["My head hurts since tomorrow.","I have had a headache since morning.","Headache is very blue today.","I am headache yesterday."],1,"Use 'have had ... since [starting point]' for a symptom that is still happening."),
+T("bmc_4","Write one polite line asking the receptionist for a morning appointment.","Could I book a morning appointment with Dr. Mehta, please?",["appointment","morning"],5,"Pairing 'Could I book...' with 'please' sounds courteous and confident.")
+]}
 ];
