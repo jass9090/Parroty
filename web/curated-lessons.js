@@ -67,4 +67,23 @@ G("bmc_2","Neighborhood Clinic","Receptionist","Good afternoon! How can I help y
 M("bmc_3","Which sentence clearly says when a headache started?",["My head hurts since tomorrow.","I have had a headache since morning.","Headache is very blue today.","I am headache yesterday."],1,"Use 'have had ... since [starting point]' for a symptom that is still happening."),
 T("bmc_4","Write one polite line asking the receptionist for a morning appointment.","Could I book a morning appointment with Dr. Mehta, please?",["appointment","morning"],5,"Pairing 'Could I book...' with 'please' sounds courteous and confident.")
 ]}
+,
+{id:"int_phrasal_verbs",unitTitle:"Unit 3 · Natural Fluency",title:"Everyday Phrasal Verbs",description:"Master figure out, catch up, look after, and give up in real talk.",category:"VOCABULARY",level:"INTERMEDIATE",estimatedMinutes:5,xpReward:45,iconKey:"bolt",steps:[
+W("ipv_1","Figure out","/ˈfɪɡjər aʊt/","phrasal verb","To understand or find the solution to a problem.","Don't worry, we will figure out the fastest route together.","Phrasal Verbs"),
+M("ipv_2","Choose the best meaning of 'catch up with a friend':",["To argue about old plans","To talk and share recent news after some time apart","To forget someone's phone number","To lend them a raincoat"],1,"'Catch up' is the most natural way to say talking about what's new in life."),
+F("ipv_3","Could you ___ after my plants while I travel next week?",["look"],["look","make","give","run"],"'Look after' means to take care of someone or something."),
+O("ipv_4","Build the encouraging sentence:",["feels","when","give","Never","it","up","hard."],"Never give up when it feels hard.","'Give up' means to stop trying.")
+]},
+{id:"int_mission_phone",unitTitle:"Unit 3 · Natural Fluency",title:"Mission: Phone Calls & Bookings",description:"Handle noisy connections, confirm spellings, and reschedule smoothly.",category:"MISSION",level:"INTERMEDIATE",estimatedMinutes:5,xpReward:50,iconKey:"call",steps:[
+G("imp_1","Phone Call · Delivery Support","Agent","Your parcel is set for 2 PM, though traffic is heavy—sorry, did you catch that?",["Your voice broke up slightly. Could you repeat the delivery time, please?","No, shout at the telephone immediately.","Thank you, the soup tastes wonderful."],0,"'Your voice broke up slightly' is crisp, natural phone English."),
+L("imp_2","Would it be possible to reschedule our Friday meeting to Tuesday at ten?","What is the caller asking to do?",["Cancel the project permanently","Move Friday's meeting to Tuesday at 10","Invite ten new customers","Meet on Friday night instead"],1,"'Reschedule X to Y' politely proposes moving an existing appointment."),
+F("imp_3","Hold ___ for just a second while I grab a pen.",["on"],["on","off","in","over"],"'Hold on' is a friendly way to ask someone to wait briefly on a call."),
+T("imp_4","Write a short message asking to reschedule your 4 PM call to tomorrow morning.","Hi, could we please reschedule our 4 PM call to tomorrow morning?",["reschedule","tomorrow"],6,"Keep scheduling texts polite, specific, and easy to confirm.")
+]},
+{id:"int_detective_tenses",unitTitle:"Unit 3 · Natural Fluency",title:"Detective: Past vs Present Perfect",description:"Track down classic tense slip-ups with 'yesterday', 'since', and 'already'.",category:"DETECTIVE",level:"INTERMEDIATE",estimatedMinutes:5,xpReward:50,iconKey:"search",steps:[
+D("idt_1","Case #101: Finished Past Time",["I","have","visited","Amritsar","last","winter."],1,"(remove 'have' -> visited)","Use simple past ('visited')—not present perfect—with finished time words like 'last winter' or 'yesterday'."),
+D("idt_2","Case #102: Since vs For",["She","has","worked","here","since","three","years."],4,"for","Use 'for' with a duration (three years) and 'since' with a starting point (2023)."),
+M("idt_3","Pick the grammatically accurate sentence:",["Did you ever ate Japanese ramen?","Have you ever tried masala chai with ginger?","I have seen that film two days ago.","He live in Chandigarh since 2020."],1,"Life experience questions without a specific date use 'Have you ever + past participle'."),
+F("idt_4","Thanks for reminding me — I have ___ emailed the notes.",["already"],["already","yesterday","since","tomorrow"],"Use 'already' with the present perfect to say something has happened.")
+]}
 ];
